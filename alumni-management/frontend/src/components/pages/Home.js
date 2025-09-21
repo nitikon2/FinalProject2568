@@ -40,6 +40,8 @@ function Home() {
   const user = JSON.parse(localStorage.getItem('user'));
   const [latestNews, setLatestNews] = useState(null);
   const [latestEvent, setLatestEvent] = useState(null);
+  const [alumniCount, setAlumniCount] = useState(null);
+  const [eventCount, setEventCount] = useState(null);
   
   // States for tabs and modal
   const [activeTab, setActiveTab] = useState('home');
@@ -152,6 +154,20 @@ function Home() {
         if (Array.isArray(res.data) && res.data.length > 0) setLatestEvent(res.data[0]);
       })
       .catch(err => console.error('Error fetching events:', err));
+
+    // Fetch alumni count
+    axios.get('http://localhost:5000/api/admin/users')
+      .then(res => {
+        if (res.data && typeof res.data.total === 'number') setAlumniCount(res.data.total);
+      })
+      .catch(err => console.error('Error fetching alumni count:', err));
+
+    // Fetch event count
+    axios.get('http://localhost:5000/api/admin/events')
+      .then(res => {
+        if (res.data && typeof res.data.total === 'number') setEventCount(res.data.total);
+      })
+      .catch(err => console.error('Error fetching event count:', err));
   }, []);
 
   return (
@@ -439,7 +455,7 @@ function Home() {
                     marginBottom: '1rem'
                   }}
                 >
-                  2,568 คน
+                  {alumniCount !== null ? `${alumniCount.toLocaleString()} คน` : '...'}
                 </Typography>
                 <Button
                   component={RouterLink}
@@ -522,7 +538,7 @@ function Home() {
                     marginBottom: '1rem'
                   }}
                 >
-                  156 กิจกรรม
+                  {eventCount !== null ? `${eventCount.toLocaleString()} กิจกรรม` : '...'}
                 </Typography>
                 <Button
                   component={RouterLink}
