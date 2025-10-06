@@ -1,0 +1,135 @@
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const path = require('path');
+const multer = require('multer');
+const fs = require('fs');
+const db = require('./db');
+require('dotenv').config();
+
+const app = express();
+
+// สร้างโฟลเดอร์ที่จำเป็นทั้งหมด
+const dirs = ['uploads', 'uploads/posts', 'uploads/profiles', 'uploads/news', 'uploads/events'];
+dirs.forEach(dir => {
+    const fullPath = path.join(__dirname, dir);
+    if (!fs.existsSync(fullPath)) {
+        fs.mkdirSync(fullPath, { recursive: true });
+    }
+});
+
+// Configure CORS
+app.use(cors({
+    origin: ['http://localhost:3000', 'http://localhost:3001', 'http://127.0.0.1:3000', 'http://127.0.0.1:3001'],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Origin', 'X-Requested-With', 'Accept'],
+    optionsSuccessStatus: 200
+}));
+
+// Handle preflight requests
+app.options('*', cors());
+
+// Increase payload limit
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ 
+    limit: '50mb', 
+    extended: true,
+    parameterLimit: 50000 
+}));
+
+// กำหนดการเข้าถึงไฟล์สถิต
+app.use('/static', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Import routes
+const alumniRoutes = require('./routes/alumni');
+const usersRoutes = require('./routes/users');
+const newsRoutes = require('./routes/news');
+const postsRoutes = require('./routes/posts');
+const eventsRoutes = require('./routes/events');
+const adminRoutes = require('./routes/admin');
+const authRoutes = require('./routes/auth');
+const workHistoryRoutes = require('./routes/workHistory');
+const adminRequestsRoutes = require('./routes/adminRequests');
+
+// Add logging middleware to track all requests
+app.use((req, res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
+    console.log('Headers:', req.headers);
+    if (req.body && Object.keys(req.body).length > 0) {
+        console.log('Body:', req.body);
+    }
+    next();
+});
+
+// Routes
+app.use('/api/alumni', alumniRoutes);
+app.use('/api/users', usersRoutes);
+app.use('/api/news', newsRoutes);
+app.use('/api/posts', postsRoutes);
+app.use('/api/events', eventsRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/work-history', workHistoryRoutes);
+app.use('/api/admin-requests', adminRequestsRoutes);
+
+// Error handling for file uploads
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+            return res.status(400).json({ message: 'ไฟล์มีขนาดใหญ่เกินไป (ไม่เกิน 5MB)' });
+        }
+    }
+    next(err);
+});
+
+// เพิ่ม comment: ตรวจสอบเส้นทาง API ว่าตรงกับ frontend เรียกหรือไม่
+// ตัวอย่าง: ถ้า frontend เรียก /api/users/123/profile-image
+// ต้องมี route ใน users.js: router.post('/:id/profile-image', ...)
+// และใน server.js ต้องมี app.use('/api/users', usersRoutes);
+
+// Error handling สำหรับ route ที่ไม่มีอยู่ (ต้องอยู่หลังทุก app.use route)
+app.use((req, res, next) => {
+    res.status(404).json({ message: 'ไม่พบ API endpoint ที่ร้องขอ' });
+});
+
+// ปรับปรุง global error handler
+app.use((err, req, res, next) => {
+    console.error('Server error:', err);
+    
+    // ถ้าเป็น error ที่เกิดจาก multer
+    if (err instanceof multer.MulterError) {
+        return res.status(400).json({ 
+            message: err.code === 'LIMIT_FILE_SIZE' 
+                ? 'ไฟล์มีขนาดใหญ่เกินไป (ไม่เกิน 5MB)'
+                : 'เกิดข้อผิดพลาดในการอัพโหลดไฟล์'
+        });
+    }
+
+    res.status(err.status || 500).json({ 
+        message: err.message || 'เกิดข้อผิดพลาดในการทำงานของเซิร์ฟเวอร์',
+        error: process.env.NODE_ENV === 'development' ? err : undefined
+    });
+});
+
+// Add process error handlers
+process.on('uncaughtException', (err) => {
+    console.error('💥 Uncaught Exception:', err);
+    console.error('Stack:', err.stack);
+    process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('💥 Unhandled Rejection at:', promise, 'reason:', reason);
+    process.exit(1);
+});
+
+const PORT = process.env.PORT || 5000;
+const server = app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+});
+
+server.on('error', (err) => {
+    console.error('💥 Server Error:', err);
+});

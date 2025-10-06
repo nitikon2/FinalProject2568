@@ -1,0 +1,166 @@
+/* AdminTheme.css - Global Admin Theme */
+:root {
+  --admin-primary: #1a237e;
+  --admin-primary-light: #283593;
+  --admin-primary-dark: #0d1642;
+  --admin-accent: #f9c74f;
+  --admin-accent-light: #fbd36b;
+  --admin-bg: #f7f5f3;
+}
+
+/* Admin Dashboard Styles */
+.admin-dashboard {
+  background-color: var(--rmsu-bg) !important;
+  min-height: 100vh;
+}
+
+/* Header */
+.dashboard-header {
+  background: var(--rmsu-green) !important;
+  background: linear-gradient(135deg, var(--rmsu-green) 0%, var(--rmsu-green-dark) 100%) !important;
+  color: white !important;
+  padding: 2rem !important;
+  margin-bottom: 2rem !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dashboard-title {
+  font-size: 2rem !important;
+  font-weight: bold !important;
+  color: white !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.dashboard-subtitle {
+  color: var(--rmsu-yellow) !important;
+  opacity: 0.9 !important;
+}
+
+/* Stat Cards */
+.stat-card {
+  background: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s ease !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stat-icon {
+  width: 60px !important;
+  height: 60px !important;
+  background: var(--rmsu-green) !important;
+  color: var(--rmsu-yellow) !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+}
+
+.stat-content {
+  display: flex !important;
+  gap: 1rem !important;
+  padding: 1.5rem !important;
+}
+
+.stat-number {
+  color: var(--rmsu-green) !important;
+  font-size: 2rem !important;
+  font-weight: bold !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.stat-label {
+  color: #666 !important;
+  font-size: 1rem !important;
+}
+
+.stat-trend {
+  background: var(--rmsu-green) !important;
+  color: white !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 20px !important;
+  font-size: 0.875rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Cards */
+.content-card {
+  background: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+.card-header-custom {
+  background: var(--rmsu-green) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1.5rem !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* Table */
+.modern-table {
+  margin: 0 !important;
+}
+
+.modern-table thead th {
+  background: var(--rmsu-green) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 1rem !important;
+  border: none !important;
+}
+
+.modern-table tbody tr:hover {
+  background: rgba(47, 75, 63, 0.05) !important;
+}
+
+/* Buttons */
+.refresh-btn, .export-btn, .view-all-btn {
+  background: var(--rmsu-yellow) !important;
+  color: var(--rmsu-green) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.refresh-btn:hover, .export-btn:hover, .view-all-btn:hover {
+  background: var(--rmsu-yellow-light) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(249, 199, 79, 0.3) !important;
+}
+
+/* Quick Actions */
+.quick-action-btn {
+  background: white !important;
+  color: var(--rmsu-green) !important;
+  border: 1px solid rgba(47, 75, 63, 0.1) !important;
+  padding: 1rem !important;
+  border-radius: 12px !important;
+  width: 100% !important;
+  margin-bottom: 0.5rem !important;
+  transition: all 0.3s ease !important;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+}
+
+.quick-action-btn:hover {
+  background: var(--rmsu-green) !important;
+  color: white !important;
+  border-color: var(--rmsu-green) !important;
+  transform: translateX(5px) !important;
+}

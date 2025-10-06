@@ -1,0 +1,6 @@
+.header-gradient {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #1a237e 100%) !important;
+  color: white !important;
+  box-shadow: 0 4px 20px rgba(26, 35, 126, 0.2) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}

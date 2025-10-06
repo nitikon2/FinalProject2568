@@ -1,0 +1,67 @@
+/* Admin White Theme */
+:root {
+  --admin-primary: #1a4f8b;
+  --admin-primary-light: #2d6baf;
+  --admin-primary-dark: #0d2b4d;
+  
+  --admin-text-light: rgba(255, 255, 255, 0.9);
+  --admin-text-medium: rgba(255, 255, 255, 0.7);
+  --admin-text-dark: rgba(255, 255, 255, 0.5);
+  
+  --admin-border-light: rgba(255, 255, 255, 0.2);
+  --admin-border-medium: rgba(255, 255, 255, 0.15);
+  --admin-border-dark: rgba(255, 255, 255, 0.1);
+  
+  --admin-hover-light: rgba(255, 255, 255, 0.2);
+  --admin-hover-medium: rgba(255, 255, 255, 0.15);
+  --admin-hover-dark: rgba(255, 255, 255, 0.1);
+  
+  --admin-shadow-light: rgba(255, 255, 255, 0.2);
+  --admin-shadow-medium: rgba(255, 255, 255, 0.15);
+  --admin-shadow-dark: rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+  color: var(--admin-text-light);
+}
+
+.admin-logo {
+  background: linear-gradient(135deg, var(--admin-hover-light), var(--admin-hover-dark));
+  border: 2px solid var(--admin-border-light);
+  box-shadow: 0 8px 32px var(--admin-shadow-medium);
+}
+
+.admin-logo:hover {
+  background: linear-gradient(135deg, var(--admin-hover-medium), var(--admin-hover-dark));
+  box-shadow: 0 12px 40px var(--admin-shadow-light);
+}
+
+.admin-divider {
+  background: linear-gradient(90deg, transparent, var(--admin-border-light), transparent);
+}
+
+.admin-menu-item {
+  background: transparent;
+  border: 2px solid transparent;
+}
+
+.admin-menu-item:hover,
+.admin-menu-item.active {
+  background: linear-gradient(135deg, var(--admin-hover-light), var(--admin-hover-dark));
+  border-color: var(--admin-border-light);
+  box-shadow: 0 8px 24px var(--admin-shadow-dark);
+}
+
+.admin-menu-text {
+  color: var(--admin-text-light);
+}
+
+.admin-menu-icon {
+  color: var(--admin-text-medium);
+}
+
+.admin-menu-item:hover .admin-menu-icon,
+.admin-menu-item.active .admin-menu-icon {
+  color: var(--admin-text-light);
+}

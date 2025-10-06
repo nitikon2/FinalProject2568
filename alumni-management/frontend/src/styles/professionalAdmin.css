@@ -1,0 +1,173 @@
+/* Professional Admin Theme CSS */
+:root {
+  /* Primary Colors */
+  --admin-primary: #1a4f8b;
+  --admin-primary-light: #2d6baf;
+  --admin-primary-dark: #0d2b4d;
+  
+  /* Secondary Colors */
+  --admin-secondary: #2c7a7b;
+  --admin-secondary-light: #38a3a5;
+  --admin-secondary-dark: #1d5354;
+  
+  /* Background Colors */
+  --admin-bg-primary: #f8fafc;
+  --admin-bg-secondary: #f1f5f9;
+  --admin-bg-card: #ffffff;
+  
+  /* Text Colors */
+  --admin-text-primary: #1e293b;
+  --admin-text-secondary: #475569;
+  --admin-text-muted: #94a3b8;
+  
+  /* Border Colors */
+  --admin-border-light: #e2e8f0;
+  --admin-border-medium: #cbd5e1;
+  
+  /* Status Colors */
+  --admin-success: #059669;
+  --admin-warning: #d97706;
+  --admin-error: #dc2626;
+  --admin-info: #0284c7;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--admin-bg-primary);
+}
+
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  background: linear-gradient(180deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+  color: white;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.admin-sidebar .logo-section {
+  padding: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar .nav-item {
+  padding: 0.75rem 1.5rem;
+  margin: 0.25rem 1rem;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.admin-sidebar .nav-item:hover,
+.admin-sidebar .nav-item.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.admin-content {
+  flex-grow: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  background-color: var(--admin-bg-primary);
+}
+
+.admin-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.admin-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.admin-header {
+  background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.admin-stats-card {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--admin-border-light);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  background-color: var(--admin-bg-secondary);
+  color: var(--admin-text-primary);
+  font-weight: 600;
+  padding: 1rem;
+  text-align: left;
+}
+
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--admin-border-light);
+  color: var(--admin-text-secondary);
+}
+
+/* Status badges */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-badge.success {
+  background-color: rgba(5, 150, 105, 0.1);
+  color: var(--admin-success);
+}
+
+.status-badge.warning {
+  background-color: rgba(217, 119, 6, 0.1);
+  color: var(--admin-warning);
+}
+
+.status-badge.error {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: var(--admin-error);
+}
+
+/* Buttons */
+.admin-button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-button.primary {
+  background-color: var(--admin-primary);
+  color: white;
+}
+
+.admin-button.primary:hover {
+  background-color: var(--admin-primary-dark);
+}
+
+.admin-button.secondary {
+  background-color: var(--admin-secondary);
+  color: white;
+}
+
+.admin-button.secondary:hover {
+  background-color: var(--admin-secondary-dark);
+}
